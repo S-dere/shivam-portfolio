@@ -4,15 +4,15 @@ import 'package:flutter_tilt/flutter_tilt.dart';
 
 class AnimatedCard extends StatelessWidget {
   final Widget child;
-  final double width;
-  final double height;
+  final double? width;
+  final double? height;
   final String? title;
 
   const AnimatedCard({
     super.key,
     required this.child,
-    this.width = 600,
-    this.height = 500,
+    this.width,
+    this.height,
     this.title,
   });
 
