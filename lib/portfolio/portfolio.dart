@@ -16,6 +16,8 @@ class _PortfolioPageState extends State<PortfolioPage> {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).size.width < 900;
+
     return Theme(
       data: PortfolioTheme.darkTheme,
       child: Scaffold(
@@ -29,51 +31,54 @@ class _PortfolioPageState extends State<PortfolioPage> {
                 cursorPos: _cursorPos,
                 isHovering: _isHovering,
               ),
-            SingleChildScrollView(
-              child: Column(
-                children: const [
-                  HeroSection(),
-                  AboutSection(),
-                  ExperienceSection(),
-                  SkillsSection(),
-                  EducationSection(),
-                  ProjectsSection(),
-                  ContactSection(),
-                  SizedBox(height: 100),
-                ],
-              ),
-            ),
-            // Custom Navigation Bar (Optional)
-            Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      "PORTFOLIO",
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 4,
-                        color: Color(0xFF00F2FF),
-                      ),
-                    ),
-                    Row(
-                      children: ["Work", "About", "Contact"].map((e) => Padding(
-                        padding: const EdgeInsets.only(left: 30),
-                        child: Text(e, style: const TextStyle(fontWeight: FontWeight.w300)),
-                      )).toList(),
-                    ),
+              SingleChildScrollView(
+                child: Column(
+                  children: const [
+                    HeroSection(),
+                    AboutSection(),
+                    ExperienceSection(),
+                    SkillsSection(),
+                    EducationSection(),
+                    ProjectsSection(),
+                    ContactSection(),
+                    SizedBox(height: 100),
                   ],
                 ),
               ),
-            ),
-          ],
+              // Responsive Navigation Header
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: isMobile ? 20 : 40, 
+                    vertical: 20
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      if (!isMobile)
+                        Row(
+                          children: ["Work", "About", "Contact"].map((e) => Padding(
+                            padding: const EdgeInsets.only(left: 30),
+                            child: Text(
+                              e, 
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w300,
+                                fontSize: 16,
+                              )
+                            ),
+                          )).toList(),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
-    ));
+    );
   }
 }

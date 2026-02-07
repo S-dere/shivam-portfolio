@@ -84,14 +84,15 @@ class HeroSection extends StatelessWidget {
   }
 
   Widget _buildProfileImage(BuildContext context) {
+    final isMobile = MediaQuery.of(context).size.width < 900;
     return Tilt(
       tiltConfig: const TiltConfig(
         angle: 15,
         enableRevert: true,
       ),
       child: Container(
-        width: 350,
-        height: 350,
+        width: isMobile ? 250 : 350,
+        height: isMobile ? 250 : 350,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           border: Border.all(
@@ -117,7 +118,7 @@ class HeroSection extends StatelessWidget {
                 errorBuilder: (context, error, stackTrace) {
                   return Icon(
                     Icons.person_outline,
-                    size: 180,
+                    size: isMobile ? 120 : 180,
                     color: const Color(0xFF00F2FF).withOpacity(0.5),
                   );
                 },
@@ -145,8 +146,13 @@ class AboutSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).size.width < 900;
+    
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 60),
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 20 : 40, 
+        vertical: isMobile ? 40 : 60
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -160,10 +166,10 @@ class AboutSection extends StatelessWidget {
             ),
           ).animate().fadeIn(duration: 600.ms).slideX(begin: -0.2),
           const SizedBox(height: 10),
-          const Text(
+          Text(
             "ABOUT ME",
             style: TextStyle(
-              fontSize: 32,
+              fontSize: isMobile ? 28 : 32,
               fontWeight: FontWeight.bold,
               letterSpacing: 2,
             ),
@@ -171,16 +177,13 @@ class AboutSection extends StatelessWidget {
           const SizedBox(height: 25),
           AnimatedCard(
             width: double.infinity,
-            height: 220,
-            child: SingleChildScrollView(
-              child: Text(
-                "As a driven Software Developer, I specialize in architecting high-performance backend systems and crafting fluid, intuitive user interfaces. My technical foundation is built on a diverse educational path and refined through hands-on experience in the industry. I am dedicated to continuous learning and pushing the boundaries of what's possible in digital experience design—bridging complex logic with elegant visuals to create products that not only function flawlessly but also inspire users.",
-                style: GoogleFonts.outfit(
-                  fontSize: 18,
-                  height: 1.6,
-                  color: Colors.white.withValues(alpha: 0.8),
-                  fontWeight: FontWeight.w300,
-                ),
+            child: Text(
+              "As a driven Software Developer, I specialize in architecting high-performance backend systems and crafting fluid, intuitive user interfaces. My technical foundation is built on a diverse educational path and refined through hands-on experience in the industry. I am dedicated to continuous learning and pushing the boundaries of what's possible in digital experience design—bridging complex logic with elegant visuals to create products that not only function flawlessly but also inspire users.",
+              style: GoogleFonts.outfit(
+                fontSize: isMobile ? 16 : 18,
+                height: 1.6,
+                color: Colors.white.withValues(alpha: 0.8),
+                fontWeight: FontWeight.w300,
               ),
             ),
           ),
@@ -195,15 +198,20 @@ class ExperienceSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).size.width < 900;
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 60),
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 20 : 40, 
+        vertical: isMobile ? 40 : 60
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             "EXPERIENCE",
             style: TextStyle(
-              fontSize: 32,
+              fontSize: isMobile ? 28 : 32,
               fontWeight: FontWeight.bold,
               letterSpacing: 2,
             ),
@@ -211,48 +219,56 @@ class ExperienceSection extends StatelessWidget {
           const SizedBox(height: 30),
           AnimatedCard(
             width: double.infinity,
-            height: 150,
-            child: Row(
-              children: [
-                const Icon(
-                  Icons.work_outline,
-                  size: 40,
-                  color: Color(0xFF00F2FF),
+            child: isMobile 
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: _buildExperienceItems(isMobile),
+                )
+              : Row(
+                  children: [
+                    const Icon(
+                      Icons.work_outline,
+                      size: 40,
+                      color: Color(0xFF00F2FF),
+                    ),
+                    const SizedBox(width: 20),
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: _buildExperienceItems(isMobile),
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 20),
-                Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
-                      Text(
-                        "Backend Developer",
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      SizedBox(height: 5),
-                      Text(
-                        "The BAAP Company, Paregaon, Sangamner",
-                        style: TextStyle(
-                          fontSize: 18,
-                          color: Color(0xFF00F2FF),
-                        ),
-                      ),
-                      Text(
-                        "Present",
-                        style: TextStyle(fontSize: 14, color: Colors.white54),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
           ),
         ],
       ),
     );
+  }
+
+  List<Widget> _buildExperienceItems(bool isMobile) {
+    return [
+      Text(
+        "Backend Developer",
+        style: TextStyle(
+          fontSize: isMobile ? 20 : 22,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+      const SizedBox(height: 5),
+      Text(
+        "The BAAP Company, Paregaon, Sangamner",
+        style: TextStyle(
+          fontSize: isMobile ? 16 : 18,
+          color: const Color(0xFF00F2FF),
+        ),
+      ),
+      const Text(
+        "Present",
+        style: TextStyle(fontSize: 14, color: Colors.white54),
+      ),
+    ];
   }
 }
 
@@ -261,51 +277,48 @@ class SkillsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).size.width < 900;
+    
     final techSkills = [
-      "Node.js",
-      "MySQL",
-      "PostgreSQL",
-      "Flutter",
-      "HTML",
-      "CSS",
-      "JavaScript",
+      "Node.js", "MySQL", "PostgreSQL", "Flutter", "HTML", "CSS", "JavaScript",
     ];
     final softSkills = [
-      "Communication",
-      "Problem Solving",
-      "Critical Thinking",
+      "Communication", "Problem Solving", "Critical Thinking",
     ];
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 80),
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 20 : 40, 
+        vertical: isMobile ? 40 : 80
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             "SKILLS",
             style: TextStyle(
-              fontSize: 32,
+              fontSize: isMobile ? 28 : 32,
               fontWeight: FontWeight.bold,
               letterSpacing: 2,
             ),
           ),
           const SizedBox(height: 40),
-          _skillCategory("Technical Skills", techSkills),
+          _skillCategory("Technical Skills", techSkills, isMobile),
           const SizedBox(height: 30),
-          _skillCategory("Soft Skills", softSkills),
+          _skillCategory("Soft Skills", softSkills, isMobile),
         ],
       ),
     );
   }
 
-  Widget _skillCategory(String title, List<String> skills) {
+  Widget _skillCategory(String title, List<String> skills, bool isMobile) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           title,
-          style: const TextStyle(
-            fontSize: 20,
+          style: TextStyle(
+            fontSize: isMobile ? 18 : 20,
             fontWeight: FontWeight.w400,
             color: Colors.white54,
           ),
@@ -317,12 +330,15 @@ class SkillsSection extends StatelessWidget {
           children: skills
               .map(
                 (skill) => Chip(
-                  label: Text(skill),
+                  label: Text(
+                    skill,
+                    style: TextStyle(fontSize: isMobile ? 13 : 14),
+                  ),
                   backgroundColor: Colors.white.withValues(alpha: 0.05),
                   side: const BorderSide(color: Color(0xFF00F2FF), width: 0.5),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 12,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: isMobile ? 12 : 20,
+                    vertical: isMobile ? 8 : 12,
                   ),
                 ).animate().shimmer(delay: 1.seconds, duration: 2.seconds),
               )
@@ -338,8 +354,13 @@ class EducationSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).size.width < 900;
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 80),
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 20 : 40, 
+        vertical: isMobile ? 40 : 80
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -353,10 +374,10 @@ class EducationSection extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          const Text(
+          Text(
             "EDUCATION",
             style: TextStyle(
-              fontSize: 32,
+              fontSize: isMobile ? 28 : 32,
               fontWeight: FontWeight.bold,
               letterSpacing: 2,
             ),
@@ -369,6 +390,7 @@ class EducationSection extends StatelessWidget {
   }
 
   Widget _buildTimeline(BuildContext context) {
+    final isMobile = MediaQuery.of(context).size.width < 900;
     final List<Map<String, String>> education = [
       {
         "degree": "Bachelor of Computer Application",
@@ -399,8 +421,8 @@ class EducationSection extends StatelessWidget {
               Column(
                 children: [
                   Container(
-                    width: 20,
-                    height: 20,
+                    width: 16,
+                    height: 16,
                     decoration: BoxDecoration(
                       color: const Color(0xFF00F2FF),
                       shape: BoxShape.circle,
@@ -422,38 +444,37 @@ class EducationSection extends StatelessWidget {
                     ),
                 ],
               ),
-              const SizedBox(width: 30),
+              SizedBox(width: isMobile ? 15 : 30),
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.only(bottom: 30),
                   child: AnimatedCard(
                     width: double.infinity,
-                    height: 120,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           item["degree"]!,
-                          style: const TextStyle(
-                            fontSize: 18,
+                          style: TextStyle(
+                            fontSize: isMobile ? 16 : 18,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                         const SizedBox(height: 5),
                         Text(
                           item["college"]!,
-                          style: const TextStyle(
-                            fontSize: 16,
+                          style: TextStyle(
+                            fontSize: isMobile ? 14 : 16,
                             color: Colors.white60,
                           ),
                         ),
                         const SizedBox(height: 5),
                         Text(
                           item["period"]!,
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: Color(0xFF00F2FF),
+                          style: TextStyle(
+                            fontSize: isMobile ? 11 : 12,
+                            color: const Color(0xFF00F2FF),
                             fontWeight: FontWeight.w300,
                           ),
                         ),
@@ -475,15 +496,20 @@ class ProjectsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).size.width < 900;
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 60),
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 20 : 40, 
+        vertical: isMobile ? 40 : 60
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             "WORKED ON PROJECTS",
             style: GoogleFonts.outfit(
-              fontSize: 32,
+              fontSize: isMobile ? 28 : 32,
               fontWeight: FontWeight.bold,
               letterSpacing: 2,
             ),
@@ -492,11 +518,11 @@ class ProjectsSection extends StatelessWidget {
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: isMobile ? 1 : 2,
               crossAxisSpacing: 12,
               mainAxisSpacing: 12,
-              childAspectRatio: 1.5,
+              childAspectRatio: isMobile ? 1.2 : 1.5,
             ),
             itemCount: 2,
             itemBuilder: (context, index) {
@@ -506,7 +532,7 @@ class ProjectsSection extends StatelessWidget {
                   children: [
                     Icon(
                       [Icons.rocket_launch, Icons.layers][index],
-                      size: 50,
+                      size: isMobile ? 40 : 50,
                       color: const Color(0xFF00F2FF),
                     ),
                     const SizedBox(height: 10),
@@ -515,16 +541,20 @@ class ProjectsSection extends StatelessWidget {
                         "TREECOIN (Finance Mobile App)",
                         "JEEVAN TRUCKS (Truck Booking App)",
                       ][index],
-                      style: const TextStyle(
-                        fontSize: 20,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: isMobile ? 18 : 20,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 10),
-                    const Text(
+                    Text(
                       "High-performance application built with Node JS backend.",
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white60),
+                      style: TextStyle(
+                        fontSize: isMobile ? 14 : 16,
+                        color: Colors.white60,
+                      ),
                     ),
                   ],
                 ),
@@ -542,38 +572,46 @@ class ContactSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).size.width < 900;
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 100),
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 20 : 40, 
+        vertical: isMobile ? 60 : 100
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             "LET'S CONNECT",
             style: TextStyle(
-              fontSize: 32,
+              fontSize: isMobile ? 28 : 32,
               fontWeight: FontWeight.bold,
               letterSpacing: 2,
             ),
           ),
           const SizedBox(height: 50),
-          Row(
+          Wrap(
+            spacing: 15,
+            runSpacing: 15,
             children: [
               _socialButton(
                 Icons.email,
                 "Email",
-                "mailto:tusharmore0025@gmail.com", 
+                "mailto:tusharmore0025@gmail.com",
+                isMobile,
               ),
-              const SizedBox(width: 10),
               _socialButton(
                 Icons.link,
                 "GitHub",
-                "https://github.com/tusharmore", 
+                "https://github.com/tusharmore",
+                isMobile,
               ),
-              const SizedBox(width: 10),
               _socialButton(
                 Icons.work,
                 "LinkedIn",
                 "https://www.linkedin.com/in/tusharmore",
+                isMobile,
               ),
             ],
           ),
@@ -582,18 +620,17 @@ class ContactSection extends StatelessWidget {
     );
   }
 
-  Widget _socialButton(IconData icon, String label, String url) {
+  Widget _socialButton(IconData icon, String label, String url, bool isMobile) {
     return InkWell(
-      // Makes it clickable
       onTap: () => _launchURL(url),
       child: AnimatedCard(
-        width: 150,
-        height: 100,
-        child: Column(
+        width: isMobile ? double.infinity : 150,
+        height: isMobile ? 80 : 100,
+        child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(icon, color: const Color(0xFF00F2FF)),
-            const SizedBox(height: 10),
+            const SizedBox(width: 15),
             Text(label, style: const TextStyle(fontSize: 14)),
           ],
         ),
