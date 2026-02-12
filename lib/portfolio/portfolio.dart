@@ -33,48 +33,18 @@ class _PortfolioPageState extends State<PortfolioPage> {
               ),
               SingleChildScrollView(
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: const [
                     HeroSection(),
                     AboutSection(),
-                    ExperienceSection(),
-                    SkillsSection(),
                     EducationSection(),
-                    ProjectsSection(),
+                    SkillsSection(),
+                    ExperienceSection(),
                     ContactSection(),
-                    SizedBox(height: 100),
+                    SizedBox(height: 50),
                   ],
                 ),
-              ),
-              // Responsive Navigation Header
-              Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                child: Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: isMobile ? 20 : 40, 
-                    vertical: 20
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      if (!isMobile)
-                        Row(
-                          children: ["Work", "About", "Contact"].map((e) => Padding(
-                            padding: const EdgeInsets.only(left: 30),
-                            child: Text(
-                              e, 
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w300,
-                                fontSize: 16,
-                              )
-                            ),
-                          )).toList(),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
+              ), 
             ],
           ),
         ),
