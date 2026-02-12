@@ -56,15 +56,30 @@ class HeroSection extends StatelessWidget {
         ),
       ).animate().fadeIn(duration: 600.ms).slideX(begin: -0.2),
       const SizedBox(height: 10),
-      Text(
-            "Tushar More\nSoftware Developer",
-            style: GoogleFonts.outfit(
-              fontSize: isMobile ? 48 : 80,
-              fontWeight: FontWeight.w700,
-              height: 1.1,
-              letterSpacing: -2,
+      Text.rich(
+        TextSpan(
+          children: [
+            TextSpan(
+              text: "Tushar More\n",
+              style: GoogleFonts.outfit(
+                color: Colors.white,
+              ),
             ),
-          )
+            TextSpan(
+              text: "Software Developer",
+              style: GoogleFonts.outfit(
+                color: const Color(0xFF00F2FF),
+              ),
+            ),
+          ],
+        ),
+        style: GoogleFonts.outfit(
+          fontSize: isMobile ? 48 : 80,
+          fontWeight: FontWeight.w700,
+          height: 1.1,
+          letterSpacing: -2,
+        ),
+      )
           .animate()
           .fadeIn(delay: 200.ms, duration: 800.ms)
           .scale(begin: const Offset(0.8, 0.8)),
@@ -86,13 +101,14 @@ class HeroSection extends StatelessWidget {
   Widget _buildProfileImage(BuildContext context) {
     final isMobile = MediaQuery.of(context).size.width < 900;
     return Tilt(
+      borderRadius: BorderRadius.circular(200),
       tiltConfig: const TiltConfig(
         angle: 15,
         enableRevert: true,
       ),
       child: Container(
-        width: isMobile ? 250 : 350,
-        height: isMobile ? 250 : 350,
+        width: isMobile ? 320 : 450,
+        height: isMobile ? 320 : 450,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           border: Border.all(
@@ -113,12 +129,12 @@ class HeroSection extends StatelessWidget {
             child: Container(
               color: Colors.white.withOpacity(0.05),
               child: Image.asset(
-                'assets/images/profile.png',
+                'assets/images/tushar_more.jpg',
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) {
                   return Icon(
                     Icons.person_outline,
-                    size: isMobile ? 120 : 180,
+                    size: isMobile ? 150 : 220,
                     color: const Color(0xFF00F2FF).withOpacity(0.5),
                   );
                 },
@@ -210,7 +226,7 @@ class ExperienceSection extends StatelessWidget {
         children: [
           Text(
             "EXPERIENCE",
-            style: TextStyle(
+            style: GoogleFonts.outfit(
               fontSize: isMobile ? 28 : 32,
               fontWeight: FontWeight.bold,
               letterSpacing: 2,
@@ -225,13 +241,14 @@ class ExperienceSection extends StatelessWidget {
                   children: _buildExperienceItems(isMobile),
                 )
               : Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Icon(
                       Icons.work_outline,
                       size: 40,
                       color: Color(0xFF00F2FF),
                     ),
-                    const SizedBox(width: 20),
+                    const SizedBox(width: 30),
                     Expanded(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -248,25 +265,103 @@ class ExperienceSection extends StatelessWidget {
   }
 
   List<Widget> _buildExperienceItems(bool isMobile) {
+    final responsibilities = [
+      "Developed and maintained scalable backend services using Node.js, Fastify, and TypeScript.",
+      "Designed and implemented RESTful APIs for authentication, product management, user management, and business workflows.",
+      "Built cross-platform mobile applications using Flutter and integrated backend APIs seamlessly.",
+      "Managed relational databases including PostgreSQL and MySQL, handling schema design, queries, and performance optimization.",
+      "Deployed full-stack applications on Render, ensuring production readiness and environment configuration.",
+      "Collaborated with frontend and backend teams to design system architecture and API contracts.",
+      "Implemented secure authentication mechanisms including OTP-based login and role-based access control.",
+      "Used Git for version control, branching strategies, and collaborative development.",
+      "Participated in debugging, performance tuning, and feature enhancements across multiple projects.",
+    ];
+
     return [
       Text(
-        "Backend Developer",
-        style: TextStyle(
-          fontSize: isMobile ? 20 : 22,
+        "Software Developer",
+        style: GoogleFonts.outfit(
+          fontSize: isMobile ? 22 : 26,
           fontWeight: FontWeight.bold,
+          color: Colors.white,
+        ),
+      ),
+      const SizedBox(height: 8),
+      Text(
+        "The BAAP Company – Paregaon, Sangamner, Ahilyanagar",
+        style: GoogleFonts.outfit(
+          fontSize: isMobile ? 16 : 18,
+          color: const Color(0xFF00F2FF),
+          fontWeight: FontWeight.w500,
         ),
       ),
       const SizedBox(height: 5),
       Text(
-        "The BAAP Company, Paregaon, Sangamner",
-        style: TextStyle(
-          fontSize: isMobile ? 16 : 18,
-          color: const Color(0xFF00F2FF),
+        "July 2025 – Present",
+        style: GoogleFonts.outfit(
+          fontSize: 14,
+          color: Colors.white54,
+          fontWeight: FontWeight.w300,
         ),
       ),
-      const Text(
-        "Present",
-        style: TextStyle(fontSize: 14, color: Colors.white54),
+      const SizedBox(height: 25),
+      ...responsibilities.map((res) => Padding(
+            padding: const EdgeInsets.only(bottom: 12.0),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  margin: const EdgeInsets.only(top: 8),
+                  width: 6,
+                  height: 6,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFF00F2FF),
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                const SizedBox(width: 15),
+                Expanded(
+                  child: Text(
+                    res,
+                    style: GoogleFonts.outfit(
+                      fontSize: isMobile ? 14 : 16,
+                      color: Colors.white.withValues(alpha: 0.8),
+                      height: 1.6,
+                      fontWeight: FontWeight.w300,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          )),
+      const SizedBox(height: 30),
+      Text(
+        "Tech Stack:",
+        style: GoogleFonts.outfit(
+          fontSize: 16,
+          fontWeight: FontWeight.bold,
+          color: Colors.white,
+        ),
+      ),
+      const SizedBox(height: 15),
+      Wrap(
+        spacing: 10,
+        runSpacing: 10,
+        children: [
+          "JavaScript", "TypeScript", "Node.js", "Fastify", "Flutter", 
+          "PostgreSQL", "MySQL", "Git", "HTML", "CSS"
+        ].map((tech) => Chip(
+          label: Text(
+            tech,
+            style: GoogleFonts.outfit(
+              fontSize: 12,
+              color: const Color(0xFF00F2FF),
+            ),
+          ),
+          backgroundColor: const Color(0xFF00F2FF).withValues(alpha: 0.1),
+          side: BorderSide(color: const Color(0xFF00F2FF).withValues(alpha: 0.2)),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        )).toList(),
       ),
     ];
   }
@@ -287,6 +382,7 @@ class SkillsSection extends StatelessWidget {
     ];
 
     return Container(
+      width: double.infinity,
       padding: EdgeInsets.symmetric(
         horizontal: isMobile ? 20 : 40, 
         vertical: isMobile ? 40 : 80
@@ -296,7 +392,7 @@ class SkillsSection extends StatelessWidget {
         children: [
           Text(
             "SKILLS",
-            style: TextStyle(
+            style: GoogleFonts.outfit(
               fontSize: isMobile ? 28 : 32,
               fontWeight: FontWeight.bold,
               letterSpacing: 2,
@@ -490,83 +586,6 @@ class EducationSection extends StatelessWidget {
     );
   }
 }
-
-class ProjectsSection extends StatelessWidget {
-  const ProjectsSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final isMobile = MediaQuery.of(context).size.width < 900;
-
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: isMobile ? 20 : 40, 
-        vertical: isMobile ? 40 : 60
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            "WORKED ON PROJECTS",
-            style: GoogleFonts.outfit(
-              fontSize: isMobile ? 28 : 32,
-              fontWeight: FontWeight.bold,
-              letterSpacing: 2,
-            ),
-          ),
-          const SizedBox(height: 40),
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: isMobile ? 1 : 2,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
-              childAspectRatio: isMobile ? 1.2 : 1.5,
-            ),
-            itemCount: 2,
-            itemBuilder: (context, index) {
-              return AnimatedCard(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      [Icons.rocket_launch, Icons.layers][index],
-                      size: isMobile ? 40 : 50,
-                      color: const Color(0xFF00F2FF),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      [
-                        "TREECOIN (Finance Mobile App)",
-                        "JEEVAN TRUCKS (Truck Booking App)",
-                      ][index],
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: isMobile ? 18 : 20,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      "High-performance application built with Node JS backend.",
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: isMobile ? 14 : 16,
-                        color: Colors.white60,
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            },
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class ContactSection extends StatelessWidget {
   const ContactSection({super.key});
 
@@ -604,7 +623,7 @@ class ContactSection extends StatelessWidget {
               _socialButton(
                 Icons.link,
                 "GitHub",
-                "https://github.com/tusharmore",
+                "https://gitlab.com/tusharmore0025",
                 isMobile,
               ),
               _socialButton(
@@ -625,7 +644,7 @@ class ContactSection extends StatelessWidget {
       onTap: () => _launchURL(url),
       child: AnimatedCard(
         width: isMobile ? double.infinity : 150,
-        height: isMobile ? 80 : 100,
+        height: isMobile ? 60 : 80,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [

@@ -19,6 +19,7 @@ class AnimatedCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Tilt(
+      borderRadius: BorderRadius.circular(20),
       tiltConfig: const TiltConfig(
         angle: 15,
         enableRevert: true,
