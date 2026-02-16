@@ -91,6 +91,26 @@ class HeroSection extends StatelessWidget {
           color: Colors.white70,
         ),
       ).animate().fadeIn(delay: 500.ms).slideY(begin: 0.2),
+      const SizedBox(height: 30),
+      Row(
+        children: [
+          _buildResumeButton(
+            context,
+            "VIEW RESUME",
+            Icons.visibility_outlined,
+            isMobile,
+            () => _launchURL('assets/images/tushar-cv.pdf'),
+          ),
+          const SizedBox(width: 15),
+          _buildResumeButton(
+            context,
+            "DOWNLOAD",
+            Icons.download_outlined,
+            isMobile,
+            () => _launchURL('assets/images/tushar-cv.pdf'),
+          ),
+        ],
+      ).animate().fadeIn(delay: 700.ms).slideY(begin: 0.2),
       if (isMobile) ...[
         const SizedBox(height: 40),
         Center(child: _buildProfileImage(context)),
@@ -98,13 +118,70 @@ class HeroSection extends StatelessWidget {
     ];
   }
 
+  Widget _buildResumeButton(
+    BuildContext context,
+    String label,
+    IconData icon,
+    bool isMobile,
+    VoidCallback onPressed,
+  ) {
+    return InkWell(
+      onTap: onPressed,
+      child: Container(
+        padding: EdgeInsets.symmetric(
+          horizontal: isMobile ? 15 : 25,
+          vertical: isMobile ? 10 : 15,
+        ),
+        decoration: BoxDecoration(
+          color: label == "VIEW RESUME" 
+            ? const Color(0xFF00F2FF).withOpacity(0.1) 
+            : Colors.transparent,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: const Color(0xFF00F2FF).withOpacity(0.5),
+            width: 1,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              icon,
+              size: isMobile ? 18 : 20,
+              color: const Color(0xFF00F2FF),
+            ),
+            const SizedBox(width: 10),
+            Text(
+              label,
+              style: GoogleFonts.outfit(
+                fontSize: isMobile ? 12 : 14,
+                fontWeight: FontWeight.w600,
+                color: const Color(0xFF00F2FF),
+                letterSpacing: 1.2,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _launchURL(String url) async {
+    final Uri uri = Uri.parse(url);
+    if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+      throw Exception('Could not launch $url');
+    }
+  }
+
   Widget _buildProfileImage(BuildContext context) {
     final isMobile = MediaQuery.of(context).size.width < 900;
     return Tilt(
       borderRadius: BorderRadius.circular(200),
-      tiltConfig: const TiltConfig(
+      tiltConfig: TiltConfig(
         angle: 15,
         enableRevert: true,
+        enableGestureTouch: !isMobile,
+        enableGestureHover: true,
       ),
       child: Container(
         width: isMobile ? 320 : 450,

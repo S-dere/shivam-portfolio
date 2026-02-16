@@ -32,6 +32,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
                 isHovering: _isHovering,
               ),
               SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: const [

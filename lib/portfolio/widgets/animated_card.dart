@@ -18,11 +18,15 @@ class AnimatedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).size.width < 900;
+
     return Tilt(
       borderRadius: BorderRadius.circular(20),
-      tiltConfig: const TiltConfig(
+      tiltConfig: TiltConfig(
         angle: 15,
         enableRevert: true,
+        enableGestureTouch: !isMobile, // Disable touch on mobile to allow scrolling
+        enableGestureHover: true,      // Keep hover enabled for desktop
       ),
       child: Container(
         width: width,
