@@ -100,15 +100,7 @@ class HeroSection extends StatelessWidget {
             Icons.visibility_outlined,
             isMobile,
             () => _launchURL('assets/images/tushar-cv.pdf'),
-          ),
-          const SizedBox(width: 15),
-          _buildResumeButton(
-            context,
-            "DOWNLOAD",
-            Icons.download_outlined,
-            isMobile,
-            () => _launchURL('assets/images/tushar-cv.pdf'),
-          ),
+          ),          
         ],
       ).animate().fadeIn(delay: 700.ms).slideY(begin: 0.2),
       if (isMobile) ...[
@@ -706,7 +698,7 @@ class ContactSection extends StatelessWidget {
               _socialButton(
                 Icons.work,
                 "LinkedIn",
-                "https://www.linkedin.com/in/tusharmore",
+                "https://www.linkedin.com/in/tushar-more-4b46aa280",
                 isMobile,
               ),
             ],
