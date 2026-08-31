@@ -41,6 +41,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
                     EducationSection(),
                     SkillsSection(),
                     ExperienceSection(),
+                    ProjectsSection(),
                     ContactSection(),
                     SizedBox(height: 50),
                   ],

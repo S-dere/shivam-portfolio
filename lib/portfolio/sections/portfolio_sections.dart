@@ -57,105 +57,41 @@ class HeroSection extends StatelessWidget {
       ).animate().fadeIn(duration: 600.ms).slideX(begin: -0.2),
       const SizedBox(height: 10),
       Text.rich(
-        TextSpan(
-          children: [
             TextSpan(
-              text: "Tushar More\n",
-              style: GoogleFonts.outfit(
-                color: Colors.white,
-              ),
+              children: [
+                TextSpan(
+                  text: "Shivam Dere\n",
+                  style: GoogleFonts.outfit(color: Colors.white),
+                ),
+                TextSpan(
+                  text: "Flutter Developer",
+                  style: GoogleFonts.outfit(color: const Color(0xFF00F2FF)),
+                ),
+              ],
             ),
-            TextSpan(
-              text: "Software Developer",
-              style: GoogleFonts.outfit(
-                color: const Color(0xFF00F2FF),
-              ),
+            style: GoogleFonts.outfit(
+              fontSize: isMobile ? 48 : 80,
+              fontWeight: FontWeight.w700,
+              height: 1.1,
+              letterSpacing: -2,
             ),
-          ],
-        ),
-        style: GoogleFonts.outfit(
-          fontSize: isMobile ? 48 : 80,
-          fontWeight: FontWeight.w700,
-          height: 1.1,
-          letterSpacing: -2,
-        ),
-      )
+          )
           .animate()
           .fadeIn(delay: 200.ms, duration: 800.ms)
           .scale(begin: const Offset(0.8, 0.8)),
       const SizedBox(height: 30),
       Text(
-        "Crafting robust backends and dynamic mobile experiences.",
+        "Building scalable Flutter applications with seamless user experiences.",
         style: GoogleFonts.outfit(
           fontSize: isMobile ? 16 : 20,
           color: Colors.white70,
         ),
       ).animate().fadeIn(delay: 500.ms).slideY(begin: 0.2),
-      const SizedBox(height: 30),
-      Row(
-        children: [
-          _buildResumeButton(
-            context,
-            "VIEW RESUME",
-            Icons.visibility_outlined,
-            isMobile,
-            () => _launchURL('assets/images/tushar-cv.pdf'),
-          ),          
-        ],
-      ).animate().fadeIn(delay: 700.ms).slideY(begin: 0.2),
       if (isMobile) ...[
         const SizedBox(height: 40),
         Center(child: _buildProfileImage(context)),
       ],
     ];
-  }
-
-  Widget _buildResumeButton(
-    BuildContext context,
-    String label,
-    IconData icon,
-    bool isMobile,
-    VoidCallback onPressed,
-  ) {
-    return InkWell(
-      onTap: onPressed,
-      child: Container(
-        padding: EdgeInsets.symmetric(
-          horizontal: isMobile ? 15 : 25,
-          vertical: isMobile ? 10 : 15,
-        ),
-        decoration: BoxDecoration(
-          color: label == "VIEW RESUME" 
-            ? const Color(0xFF00F2FF).withOpacity(0.1) 
-            : Colors.transparent,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: const Color(0xFF00F2FF).withOpacity(0.5),
-            width: 1,
-          ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              icon,
-              size: isMobile ? 18 : 20,
-              color: const Color(0xFF00F2FF),
-            ),
-            const SizedBox(width: 10),
-            Text(
-              label,
-              style: GoogleFonts.outfit(
-                fontSize: isMobile ? 12 : 14,
-                fontWeight: FontWeight.w600,
-                color: const Color(0xFF00F2FF),
-                letterSpacing: 1.2,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
   }
 
   Future<void> _launchURL(String url) async {
@@ -168,61 +104,62 @@ class HeroSection extends StatelessWidget {
   Widget _buildProfileImage(BuildContext context) {
     final isMobile = MediaQuery.of(context).size.width < 900;
     return Tilt(
-      borderRadius: BorderRadius.circular(200),
-      tiltConfig: TiltConfig(
-        angle: 15,
-        enableRevert: true,
-        enableGestureTouch: !isMobile,
-        enableGestureHover: true,
-      ),
-      child: Container(
-        width: isMobile ? 320 : 450,
-        height: isMobile ? 320 : 450,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(
-            color: const Color(0xFF00F2FF).withOpacity(0.3),
-            width: 2,
+          borderRadius: BorderRadius.circular(200),
+          tiltConfig: TiltConfig(
+            angle: 15,
+            enableRevert: true,
+            enableGestureTouch: !isMobile,
+            enableGestureHover: true,
           ),
-          boxShadow: [
-            BoxShadow(
-              color: const Color(0xFF00F2FF).withOpacity(0.1),
-              blurRadius: 30,
-              spreadRadius: 5,
+          child: Container(
+            width: isMobile ? 320 : 450,
+            height: isMobile ? 320 : 450,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: const Color(0xFF00F2FF).withOpacity(0.3),
+                width: 2,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFF00F2FF).withOpacity(0.1),
+                  blurRadius: 30,
+                  spreadRadius: 5,
+                ),
+              ],
             ),
-          ],
-        ),
-        child: ClipOval(
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-            child: Container(
-              color: Colors.white.withOpacity(0.05),
-              child: Image.asset(
-                'assets/images/tushar_more.jpg',
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) {
-                  return Icon(
-                    Icons.person_outline,
-                    size: isMobile ? 150 : 220,
-                    color: const Color(0xFF00F2FF).withOpacity(0.5),
-                  );
-                },
+            child: ClipOval(
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                child: Container(
+                  color: Colors.white.withOpacity(0.05),
+                  child: Image.asset(
+                    'assets/images/post.png',
+                    fit: BoxFit.cover,
+                    alignment: Alignment.topCenter,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Icon(
+                        Icons.person_outline,
+                        size: isMobile ? 150 : 220,
+                        color: const Color(0xFF00F2FF).withOpacity(0.5),
+                      );
+                    },
+                  ),
+                ),
               ),
             ),
           ),
-        ),
-      ),
-    )
-    .animate(onPlay: (controller) => controller.repeat(reverse: true))
-    .moveY(
-      begin: -15,
-      end: 15,
-      duration: 3.seconds,
-      curve: Curves.easeInOut,
-    )
-    .animate()
-    .fadeIn(delay: 800.ms)
-    .scale(begin: const Offset(0.9, 0.9));
+        )
+        .animate(onPlay: (controller) => controller.repeat(reverse: true))
+        .moveY(
+          begin: -15,
+          end: 15,
+          duration: 3.seconds,
+          curve: Curves.easeInOut,
+        )
+        .animate()
+        .fadeIn(delay: 800.ms)
+        .scale(begin: const Offset(0.9, 0.9));
   }
 }
 
@@ -232,11 +169,11 @@ class AboutSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isMobile = MediaQuery.of(context).size.width < 900;
-    
+
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: isMobile ? 20 : 40, 
-        vertical: isMobile ? 40 : 60
+        horizontal: isMobile ? 20 : 40,
+        vertical: isMobile ? 40 : 60,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -263,7 +200,7 @@ class AboutSection extends StatelessWidget {
           AnimatedCard(
             width: double.infinity,
             child: Text(
-              "As a driven Software Developer, I specialize in architecting high-performance backend systems and crafting fluid, intuitive user interfaces. My technical foundation is built on a diverse educational path and refined through hands-on experience in the industry. I am dedicated to continuous learning and pushing the boundaries of what's possible in digital experience design—bridging complex logic with elegant visuals to create products that not only function flawlessly but also inspire users.",
+              "As a passionate Flutter Developer, I specialize in building high-performance, cross-platform mobile applications with clean architecture and intuitive user interfaces. My technical expertise is strengthened through hands-on experience in developing real-world applications using Flutter, GetX, and RESTful APIs. I focus on writing scalable and maintainable code while delivering seamless user experiences",
               style: GoogleFonts.outfit(
                 fontSize: isMobile ? 16 : 18,
                 height: 1.6,
@@ -287,8 +224,8 @@ class ExperienceSection extends StatelessWidget {
 
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: isMobile ? 20 : 40, 
-        vertical: isMobile ? 40 : 60
+        horizontal: isMobile ? 20 : 40,
+        vertical: isMobile ? 40 : 60,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -304,29 +241,29 @@ class ExperienceSection extends StatelessWidget {
           const SizedBox(height: 30),
           AnimatedCard(
             width: double.infinity,
-            child: isMobile 
-              ? Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: _buildExperienceItems(isMobile),
-                )
-              : Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(
-                      Icons.work_outline,
-                      size: 40,
-                      color: Color(0xFF00F2FF),
-                    ),
-                    const SizedBox(width: 30),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: _buildExperienceItems(isMobile),
+            child: isMobile
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: _buildExperienceItems(isMobile),
+                  )
+                : Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(
+                        Icons.work_outline,
+                        size: 40,
+                        color: Color(0xFF00F2FF),
                       ),
-                    ),
-                  ],
-                ),
+                      const SizedBox(width: 30),
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: _buildExperienceItems(isMobile),
+                        ),
+                      ),
+                    ],
+                  ),
           ),
         ],
       ),
@@ -335,20 +272,19 @@ class ExperienceSection extends StatelessWidget {
 
   List<Widget> _buildExperienceItems(bool isMobile) {
     final responsibilities = [
-      "Developed and maintained scalable backend services using Node.js, Fastify, and TypeScript.",
-      "Designed and implemented RESTful APIs for authentication, product management, user management, and business workflows.",
-      "Built cross-platform mobile applications using Flutter and integrated backend APIs seamlessly.",
-      "Managed relational databases including PostgreSQL and MySQL, handling schema design, queries, and performance optimization.",
-      "Deployed full-stack applications on Render, ensuring production readiness and environment configuration.",
-      "Collaborated with frontend and backend teams to design system architecture and API contracts.",
-      "Implemented secure authentication mechanisms including OTP-based login and role-based access control.",
-      "Used Git for version control, branching strategies, and collaborative development.",
-      "Participated in debugging, performance tuning, and feature enhancements across multiple projects.",
+      "Developed and maintained highly responsive, cross-platform mobile applications using Flutter and Dart.",
+      "Designed and implemented intuitive user interfaces with complex animations and state management.",
+      "Integrated RESTful APIs seamlessly to handle user authentication, data fetching, and real-time updates.",
+      "Optimized app performance and reduced load times by implementing efficient widget rebuilding strategies.",
+      "Collaborated closely with UI/UX designers and backend developers to deliver seamless end-to-end user experiences.",
+      "Implemented secure local storage solutions and state persistence for offline capabilities.",
+      "Utilized Git for version control, code reviews, and collaborative team development.",
+      "Participated in rigorous debugging, testing, and troubleshooting to ensure crash-free production releases.",
     ];
 
     return [
       Text(
-        "Software Developer",
+        "Flutter Developer",
         style: GoogleFonts.outfit(
           fontSize: isMobile ? 22 : 26,
           fontWeight: FontWeight.bold,
@@ -364,45 +300,38 @@ class ExperienceSection extends StatelessWidget {
           fontWeight: FontWeight.w500,
         ),
       ),
-      const SizedBox(height: 5),
-      Text(
-        "July 2025 – Present",
-        style: GoogleFonts.outfit(
-          fontSize: 14,
-          color: Colors.white54,
-          fontWeight: FontWeight.w300,
+      const SizedBox(height: 25),
+      ...responsibilities.map(
+        (res) => Padding(
+          padding: const EdgeInsets.only(bottom: 12.0),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                margin: const EdgeInsets.only(top: 8),
+                width: 6,
+                height: 6,
+                decoration: const BoxDecoration(
+                  color: Color(0xFF00F2FF),
+                  shape: BoxShape.circle,
+                ),
+              ),
+              const SizedBox(width: 15),
+              Expanded(
+                child: Text(
+                  res,
+                  style: GoogleFonts.outfit(
+                    fontSize: isMobile ? 14 : 16,
+                    color: Colors.white.withValues(alpha: 0.8),
+                    height: 1.6,
+                    fontWeight: FontWeight.w300,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
-      const SizedBox(height: 25),
-      ...responsibilities.map((res) => Padding(
-            padding: const EdgeInsets.only(bottom: 12.0),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  margin: const EdgeInsets.only(top: 8),
-                  width: 6,
-                  height: 6,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFF00F2FF),
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                const SizedBox(width: 15),
-                Expanded(
-                  child: Text(
-                    res,
-                    style: GoogleFonts.outfit(
-                      fontSize: isMobile ? 14 : 16,
-                      color: Colors.white.withValues(alpha: 0.8),
-                      height: 1.6,
-                      fontWeight: FontWeight.w300,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          )),
       const SizedBox(height: 30),
       Text(
         "Tech Stack:",
@@ -416,21 +345,40 @@ class ExperienceSection extends StatelessWidget {
       Wrap(
         spacing: 10,
         runSpacing: 10,
-        children: [
-          "JavaScript", "TypeScript", "Node.js", "Fastify", "Flutter", 
-          "PostgreSQL", "MySQL", "Git", "HTML", "CSS"
-        ].map((tech) => Chip(
-          label: Text(
-            tech,
-            style: GoogleFonts.outfit(
-              fontSize: 12,
-              color: const Color(0xFF00F2FF),
-            ),
-          ),
-          backgroundColor: const Color(0xFF00F2FF).withValues(alpha: 0.1),
-          side: BorderSide(color: const Color(0xFF00F2FF).withValues(alpha: 0.2)),
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-        )).toList(),
+        children:
+            [
+                  "Flutter",
+                  "Firebase",
+                  "MYSQL",
+                  "GitHub",
+                  "GitLab",
+                  "Git",
+                  "HTML",
+                  "CSS",
+                  "React.JS",
+                ]
+                .map(
+                  (tech) => Chip(
+                    label: Text(
+                      tech,
+                      style: GoogleFonts.outfit(
+                        fontSize: 12,
+                        color: const Color(0xFF00F2FF),
+                      ),
+                    ),
+                    backgroundColor: const Color(
+                      0xFF00F2FF,
+                    ).withValues(alpha: 0.1),
+                    side: BorderSide(
+                      color: const Color(0xFF00F2FF).withValues(alpha: 0.2),
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
+                  ),
+                )
+                .toList(),
       ),
     ];
   }
@@ -442,19 +390,27 @@ class SkillsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isMobile = MediaQuery.of(context).size.width < 900;
-    
+
     final techSkills = [
-      "Node.js", "MySQL", "PostgreSQL", "Flutter", "HTML", "CSS", "JavaScript",
+      "Flutter",
+      "Firebase",
+      "MySQL",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "React.Js",
     ];
     final softSkills = [
-      "Communication", "Problem Solving", "Critical Thinking",
+      "Communication",
+      "Problem Solving",
+      "Critical Thinking",
     ];
 
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(
-        horizontal: isMobile ? 20 : 40, 
-        vertical: isMobile ? 40 : 80
+        horizontal: isMobile ? 20 : 40,
+        vertical: isMobile ? 40 : 10,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -467,7 +423,7 @@ class SkillsSection extends StatelessWidget {
               letterSpacing: 2,
             ),
           ),
-          const SizedBox(height: 40),
+          const SizedBox(height: 10),
           _skillCategory("Technical Skills", techSkills, isMobile),
           const SizedBox(height: 30),
           _skillCategory("Soft Skills", softSkills, isMobile),
@@ -523,8 +479,8 @@ class EducationSection extends StatelessWidget {
 
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: isMobile ? 20 : 40, 
-        vertical: isMobile ? 40 : 80
+        horizontal: isMobile ? 20 : 40,
+        vertical: isMobile ? 40 : 80,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -547,7 +503,7 @@ class EducationSection extends StatelessWidget {
               letterSpacing: 2,
             ),
           ),
-          const SizedBox(height: 50),
+          const SizedBox(height: 20),
           _buildTimeline(context),
         ],
       ),
@@ -560,17 +516,7 @@ class EducationSection extends StatelessWidget {
       {
         "degree": "Bachelor of Computer Application",
         "college": "Mysore University, Karnataka",
-        "period": "BCA Degree (2023-2026)",
-      },
-      {
-        "degree": "Diploma in Electronics & Telecommunication",
-        "college": "Matoshri Collage of Engineering, Nashik",
-        "period": "Technical Diploma (2019-2021)",
-      },
-      {
-        "degree": "HSC",
-        "college": "KGDM Collage, Niphad",
-        "period": "Higher Secondary (2017-2019)",
+        "period": "BCA Degree (2024-2027)",
       },
     ];
 
@@ -655,6 +601,134 @@ class EducationSection extends StatelessWidget {
     );
   }
 }
+
+class ProjectsSection extends StatelessWidget {
+  const ProjectsSection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).size.width < 900;
+
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 20 : 40,
+        vertical: isMobile ? 40 : 20,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "PROJECTS",
+            style: GoogleFonts.outfit(
+              fontSize: isMobile ? 28 : 32,
+              fontWeight: FontWeight.bold,
+              letterSpacing: 2,
+            ),
+          ),
+          const SizedBox(height: 10),
+          isMobile
+              ? Column(
+                  children: [
+                    _buildProjectCard(
+                      context,
+                      isMobile,
+                      "Goyant",
+                      "Goyant is a location-based mobile application that allows users to easily discover nearby places, services, and businesses in real time. Users can explore different categories, find relevant services around them, and get personalized recommendations based on their preferences. The app provides smooth navigation, real-time updates, and accurate information through API integration, making it easy for users to quickly find what they need.",
+                      "https://play.google.com/store/apps/details?id=com.goyant.travel&hl=en_IN",
+                    ),
+                    const SizedBox(height: 20),
+                    _buildProjectCard(
+                      context,
+                      isMobile,
+                      "Goyant Business",
+                      "Goyant Business is a platform designed for business owners to manage and grow their presence within the Goyant ecosystem. It enables businesses to list their services, manage profiles, and connect with nearby customers in real time. The application provides intuitive tools for updating service details, handling listings, and tracking customer interactions. With a clean interface, real-time updates, and seamless API integration, Goyant Business helps improve visibility, attract customers, and streamline business operations.",
+                      "https://play.google.com/store/apps/details?id=com.goyant.business.app&hl=en_IN",
+                    ),
+                  ],
+                )
+              : IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: _buildProjectCard(
+                          context,
+                          isMobile,
+                          "Goyant",
+                          "Goyant is a location-based mobile application that allows users to easily discover nearby places, services, and businesses in real time. Users can explore different categories, find relevant services around them, and get personalized recommendations based on their preferences. The app provides smooth navigation, real-time updates, and accurate information through API integration, making it easy for users to quickly find what they need.",
+                          "https://play.google.com/store/apps/details?id=com.goyant.travel&hl=en_IN",
+                        ),
+                      ),
+                      const SizedBox(width: 30),
+                      Expanded(
+                        child: _buildProjectCard(
+                          context,
+                          isMobile,
+                          "Goyant Business",
+                          "Goyant Business is a platform designed for business owners to manage and grow their presence within the Goyant ecosystem. It enables businesses to list their services, manage profiles, and connect with nearby customers in real time. The application provides intuitive tools for updating service details, handling listings, and tracking customer interactions. With a clean interface, real-time updates, and seamless API integration, Goyant Business helps improve visibility, attract customers, and streamline business operations.",
+                          "https://play.google.com/store/apps/details?id=com.goyant.business.app&hl=en_IN",
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildProjectCard(
+    BuildContext context,
+    bool isMobile,
+    String title,
+    String description,
+    String url,
+  ) {
+    return AnimatedCard(
+      width: double.infinity,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                title,
+                style: GoogleFonts.outfit(
+                  fontSize: isMobile ? 22 : 26,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+              IconButton(
+                icon: const Icon(Icons.open_in_new, color: Color(0xFF00F2FF)),
+                onPressed: () => _launchURL(url),
+              ),
+            ],
+          ),
+          const SizedBox(height: 15),
+          Text(
+            description,
+            style: GoogleFonts.outfit(
+              fontSize: isMobile ? 14 : 16,
+              color: Colors.white.withValues(alpha: 0.8),
+              height: 1.6,
+              fontWeight: FontWeight.w300,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _launchURL(String url) async {
+    final Uri uri = Uri.parse(url);
+    if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+      throw Exception('Could not launch $url');
+    }
+  }
+}
+
 class ContactSection extends StatelessWidget {
   const ContactSection({super.key});
 
@@ -664,8 +738,8 @@ class ContactSection extends StatelessWidget {
 
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: isMobile ? 20 : 40, 
-        vertical: isMobile ? 60 : 100
+        horizontal: isMobile ? 20 : 40,
+        vertical: isMobile ? 60 : 100,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -686,19 +760,19 @@ class ContactSection extends StatelessWidget {
               _socialButton(
                 Icons.email,
                 "Email",
-                "mailto:tusharmore0025@gmail.com",
+                "mailto:shivamdere90@gmail.com",
                 isMobile,
               ),
               _socialButton(
                 Icons.link,
                 "GitHub",
-                "https://gitlab.com/tusharmore0025",
+                "https://github.com/S-dere/shivam-portfolio",
                 isMobile,
               ),
               _socialButton(
                 Icons.work,
                 "LinkedIn",
-                "https://www.linkedin.com/in/tushar-more-4b46aa280",
+                "https://www.linkedin.com/in/shivam-dere-704310281",
                 isMobile,
               ),
             ],
