@@ -134,7 +134,7 @@ class HeroSection extends StatelessWidget {
                 child: Container(
                   color: Colors.white.withOpacity(0.05),
                   child: Image.asset(
-                    'assets/images/post.png',
+                    'assets/images/post1..png',
                     fit: BoxFit.cover,
                     alignment: Alignment.topCenter,
                     errorBuilder: (context, error, stackTrace) {
